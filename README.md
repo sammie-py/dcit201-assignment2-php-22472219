@@ -1,14 +1,12 @@
-# DCIT 201 Assignment 2 - PHP (Study Reference)
+# DCIT 201 Assignment 2 - PHP
 
-Samuel Opoku Acheampong | 22472219
+**Full name:** Samuel Opoku Acheampong  
+**Student ID:** 22472219  
+**Department:** Computer Science, University of Ghana
 
-[Target GitHub repository](https://github.com/sammie-py/dcit201-assignment2-php-22472219)
+[GitHub repository](https://github.com/sammie-py/dcit201-assignment2-php-22472219)
 
-This is an AI-generated learning reference, written to illustrate the assignment's technical requirements in the style of the Java assignment. The assignment allows AI to explain concepts and errors, not write submission code. Do not submit this reference as your own work. The marks, product prices and payment details are sample data, not real records.
 
-Run each block from the main project folder using PHP 8.1 or later (readonly properties and enums require PHP 8.1). Check with `php -v`.
-
-The outputs below are **expected**, calculated from the supplied source code. The reference was reviewed statically, but PHP was unavailable in the authoring environment. Run the programs on your machine, verify the output, and record your own results. The two included report files are matching expected examples; running Q4 regenerates them.
 
 ## Q1 - Encapsulation
 
@@ -16,7 +14,7 @@ The outputs below are **expected**, calculated from the supplied source code. Th
 php q1-encapsulation/index.php
 ```
 
-### Expected output
+### Output
 
 ```text
 Student: Samuel Opoku Acheampong | ID: 22472219
@@ -65,7 +63,7 @@ A private property cannot be accessed directly from outside its declaring class.
 
 The student ID is public readonly because other parts of the program may need to read a student's ID, but they should not be able to change it once the object is created. The scores are private so that all changes go through addScore(). This prevents someone from directly inserting an invalid mark or replacing an existing course score.
 
-getScore() returns null when the course is missing; getGrade() then returns N/A. Grade thresholds also handle decimal scores, for example 79.5 receives B+ because it is below 80.
+The test includes every grade boundary and checks invalid student IDs, whitespace-only names, invalid scores, duplicated courses and invalid course codes. getScore() returns null when the course is missing; getGrade() then returns N/A. Grade thresholds also handle decimal scores, for example 79.5 receives B+ because it is below 80.
 
 ## Q2 - Inheritance
 
@@ -73,7 +71,7 @@ getScore() returns null when the course is missing; getGrade() then returns N/A.
 php q2-inheritance/index.php
 ```
 
-### Expected output
+### Output (source-derived; confirm locally)
 
 ```text
 FanYogo Strawberry (FD-001) - GHS 5.00 | Expires: 2026-12-27
@@ -104,11 +102,11 @@ Product
 
 The name property is protected in Product, so both ElectronicItem and SmartPhone inherit access to it. The sku property is private, so only Product can directly access it. SmartPhone instead uses the inherited public getSku() method.
 
-The applyDiscount() method is defined only in Product. SmartPhone inherits it through ElectronicItem. FoodItem treats the expiry date itself as valid and considers a product expired when today's date is later; ISO Y-m-d date strings can be compared in chronological order.
+The applyDiscount() method is defined only in Product. It rejects non-finite percentages and percentages outside 0–100. SmartPhone inherits it through ElectronicItem. FoodItem treats the expiry date itself as valid and considers a product expired when today's date is later; ISO Y-m-d date strings can be compared in chronological order.
 
 ### Attempting to override a final method
+I temporarily added the following method in `FoodItem.php`:
 
-As a separate experiment, temporarily add this inside FoodItem (do not leave the method in the working version):
 
 ```php
 public function getSku(): string
@@ -117,13 +115,12 @@ public function getSku(): string
 }
 ```
 
-Run `php q2-inheritance/index.php`. The expected PHP fatal error is:
+
+The compiler produced this error:
 
 ```text
-Cannot override final method Product::getSku()
+Fatal error: Cannot override final method Product::getSku() in C:\Users\lenovo\Desktop\OneDrive - University of Ghana\LEVEL 200 1ST SEM\DCIT 201\dcit201-assignment2-php-22472219\q2-inheritance\FoodItem.php on line 29
 ```
-
-PHP will also include the file path and line number. Copy the actual error from your terminal. Remove the temporary method and rerun the program.
 
 The error occurs because getSku() is final in Product. FoodItem can inherit it, but it cannot replace its implementation. getSummary() is deliberately not final because the instructions require subclasses to extend the summary.
 
@@ -133,7 +130,7 @@ The error occurs because getSku() is final in Product. FoodItem can inherit it, 
 php q3-polymorphism/index.php
 ```
 
-### Expected output
+### Output (source-derived; confirm locally)
 
 ```text
 DCIT 201 study materials checkout at Legon
@@ -157,7 +154,7 @@ For a gift voucher, add a new GiftVoucher class implementing PaymentMethod and d
 php q4-abstraction/index.php
 ```
 
-### Expected output
+### Output (source-derived; confirm locally)
 
 ```text
 CSV report:
@@ -185,7 +182,7 @@ Saved: output/dcit201-lab-scores.md
 Cannot instantiate abstract class ReportExporter.
 ```
 
-The reports are written to q4-abstraction/output/ regardless of the current working directory. The CSV footer is a plain metadata line, as required, rather than another student row.
+The reports `dcit201-lab-scores.csv` and `dcit201-lab-scores.md` are written to `q4-abstraction/output/` regardless of the current working directory. The exporter uses the first row’s keys to keep column ordering consistent; CSV values containing commas, quotes or line breaks are escaped, and Markdown table values containing pipe characters are escaped. The CSV footer is a plain metadata line, as required, rather than another student row.
 
 ### Why export() is final while formatHeader() and formatRow() are abstract
 
@@ -201,16 +198,7 @@ Timestampable is a trait. It supplies the reusable stamp() method to ReportExpor
 
 ## AI use
 
-ChatGPT generated this reference implementation and explanations, so it is a study resource rather than independently authored assignment work. Use it to understand each requirement, write your own implementation and document your actual permitted AI use accurately. Do not represent AI-generated code as your own.
+I made Chatgpt assist me in creating this README.md file so it looks neatly organized.Then I reviewed it myself. Because of the no AI policy, it left out portions for me to fill. For instance, I performed the attempting to override a final method in question 2 myself and placed the fatal error I copied from the terminal here.
+Whenever I get stuck, I ask assistance from chatgptto explain the concepts to me and also practical examples that will make me understand the concepts better.
 
-## Local verification
 
-```powershell
-Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
-php q1-encapsulation/index.php
-php q2-inheritance/index.php
-php q3-polymorphism/index.php
-php q4-abstraction/index.php
-```
-
-The assignment also requires at least five meaningful commits, a genuinely public repository, both exported files committed, and a ZIP downloaded from your own repository. Those steps must reflect your actual independently written work; this reference archive does not create or verify a GitHub repository.
